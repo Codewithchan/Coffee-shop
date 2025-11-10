@@ -1,0 +1,168 @@
+/* === Global Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f9f3f0;
+  color: #333;
+  line-height: 1.6;
+  padding-top: 0; /* ✅ No top gap */
+}
+
+/* === Header === */
+header.one {
+  background: #6f4e37;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky; /* keep header visible when scrolling */
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo + Text container */
+.one-one {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo image */
+.one-two {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Cafe name */
+.one-three {
+  font-size: 26px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+/* Navigation */
+.one-five {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.one-five a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  font-size: 16px;
+}
+
+.one-five a:hover,
+.one-five a.active {
+  color: #ffcc99;
+  text-decoration: underline;
+}
+
+/* === Title === */
+.branch-title-main {
+  text-align: center;
+  font-size: 32px;
+  color: #6f4e37;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* === Branches Container === */
+.branches-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* ✅ Centers cards horizontally */
+  align-items: stretch;
+  gap: 25px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto; /* ✅ Centers container */
+}
+
+/* === Branch Card === */
+.branch-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  width: 320px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.branch-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.branch-card h3 {
+  color: #6f4e37;
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.branch-card p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* === Map Link === */
+.map-link {
+  display: inline-block;
+  margin-top: 10px;
+  background: #6f4e37;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.map-link:hover {
+  background: #50372a;
+}
+
+/* === Footer === */
+.branch-footer {
+  background: #6f4e37;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.branch-footer p {
+  font-size: 16px;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+  .branch-card {
+    width: 90%;
+  }
+
+  .one-five {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  header.one {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

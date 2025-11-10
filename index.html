@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="Coffeelogo.jpg" />
+  <title>PERFECT COFFEE SHOP</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f9f3f0;
+      color: #333;
+    }
+
+    /* ✅ Sticky Header */
+    header {
+      background: #6f4e37;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    header img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .one-one {
+      display: flex;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc99;
+    }
+
+    /* ✅ Hero Section */
+    .two {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff5ee;
+    }
+
+    .two h1 {
+      font-size: 36px;
+      margin: 20px 0;
+      color: #4b2e1e;
+    }
+
+    .two h4 {
+      font-size: 18px;
+      color: #6f4e37;
+      margin: 8px 0;
+    }
+
+    .two img {
+      margin-top: 25px;
+      width: 70%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ✅ Footer */
+    footer {
+      background: #6f4e37;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .three {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .three-title {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .three-one {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #50372a;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .three-two h4 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .three-three input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 250px;
+    }
+
+    .three-three button {
+      background: #ffcc99;
+      color: #3c271c;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 10px;
+      font-weight: bold;
+    }
+
+    .three-three button:hover {
+      background: #f3b97f;
+    }
+
+    hr.Horizontal-line {
+      margin: 30px 0;
+      border: 0;
+      border-top: 1px solid #c9a27e;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .three-five img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .three-five h2 {
+      margin-bottom: 5px;
+    }
+
+    .three-five p {
+      max-width: 300px;
+    }
+
+    .socials i {
+      margin-right: 10px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .socials i:hover {
+      color: #ffcc99;
+    }
+
+    .three-seven ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .three-seven ul li {
+      margin-bottom: 8px;
+    }
+
+    .three-eight p {
+      margin-bottom: 8px;
+    }
+
+    .footer-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      gap: 8px;
+    }
+
+    .footer-gallery img {
+      width: 80px;
+      height: 80px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    /* ✅ Responsive Menu */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #3c271c;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        display: none;
+      }
+
+      nav ul.active {
+        display: block;
+      }
+
+      nav ul li {
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+      }
+
+      .menu-toggle i {
+        font-size: 22px;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ HEADER -->
+  <header>
+    <div class="one-one">
+      <img src="Coffeelogo.jpg" alt="Perfect Cafe Logo" />
+      <h2>PERFECT CAFE</h2>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <nav>
+      <ul class="one-five" id="menu">
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#About">About Us</a></li>
+        <li><a href="Coffeepages.html">Types</a></li>
+        <li><a href="Coffeebranch.html">Branches</a></li>
+        <li><a href="cafeteria.html">Buy With Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ HERO SECTION -->
+  <section class="two" id="Home">
+    <h4>------ Welcome to PERFECT CAFE ------</h4>
+    <h1>The Great Coffee for Some Joy</h1>
+    <h4>We don’t have inspirational quotes here...</h4>
+    <h4>We only have good coffee and good vibes.</h4>
+    <img src="co3.jpg" alt="Cup of coffee" />
+  </section>
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    <section id="About" class="three">
+      <h1 class="three-title">About Us</h1>
+
+      <div class="three-one">
+        <div class="three-two">
+          <h4>Stay Updated</h4>
+          <h5>Sign up for our monthly newsletter</h5>
+        </div>
+
+        <div class="three-three">
+          <input type="email" id="Email" placeholder="Enter Your Email" required />
+          <a href="coffeesubs.html">
+            <button>SUBSCRIBE</button>
+          </a>
+        </div>
+      </div>
+
+      <hr class="Horizontal-line" />
+
+      <div class="footer">
+        <div class="three-five">
+          <img src="Coffeelogo.jpg" alt="Cafe Logo" />
+          <h2>PERFECT CAFE</h2>
+          <p>Get started quickly and easily by importing a demo of your choice with a single click.</p>
+          <div class="socials">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+        </div>
+
+        <div class="three-seven">
+          <h2>Working Hours</h2>
+          <ul>
+            <li>Sunday - Thursday: 8:00 AM - 5:00 PM</li>
+            <li>Friday: 9:00 AM - 2:00 PM</li>
+            <li>Saturday: Closed</li>
+          </ul>
+        </div>
+
+        <div class="three-eight">
+          <h2>Contact Us</h2>
+          <p><i class="fa-solid fa-phone"></i> +91 8148390812</p>
+          <p><i class="fa-solid fa-envelope"></i> jeyasurya1122@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Madurai</p>
+        </div>
+
+        <div class="three-nine">
+          <h2>Popular Services</h2>
+          <div class="footer-gallery">
+            <img src="foter-mnu1.jpg" alt="Service 1" />
+            <img src="foter-mnu2.jpg" alt="Service 2" />
+            <img src="foter-mnu3.jpg" alt="Service 3" />
+            <img src="foter-mnu4.jpg" alt="Service 4" />
+            <img src="foter-mnu5.jpg" alt="Service 5" />
+            <img src="foter-mnu6.jpg" alt="Service 6" />
+          </div>
+        </div>
+      </div>
+
+      <hr class="Horizontal-line" />
+      <p class="footer-note">© 2025 PERFECT CAFE. All rights reserved.</p>
+    </section>
+  </footer>
+
+  <!-- ✅ JS SCRIPT -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>

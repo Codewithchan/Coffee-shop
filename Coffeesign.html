@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfect Cafe - Sign In</title>
+    <link rel="stylesheet" href="Coffeesign.css">
+    <style>
+        .payment-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input, button {
+            margin: 10px 0;
+            padding: 8px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="Coffeelogo.jpg" alt="Cafe Logo" class="logo">
+        <h1>PERFECT CAFE</h1>
+
+        <form id="signin-form">
+            <input type="text" name="username" placeholder="Username" required><br/>
+            <input type="password" name="password" placeholder="Password" required><br/>
+            <button type="submit">Sign in</button>
+        </form>
+
+        <p class="signup-text">
+            Don't have an account? <a href="Coffeesignup.html">Sign Up</a>
+        </p>
+        <div class="payment-container" id="payment-container">
+            <h2>Payment Details</h2>
+            <form id="payment-form">
+                <input type="text" name="card" placeholder="Card Number" required><br/>
+                <input type="text" name="expiry" placeholder="Expiry Date (MM/YY)" required><br/>
+                <input type="text" name="cvv" placeholder="CVV" required><br/>
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const signinForm = document.getElementById('signin-form');
+        const paymentContainer = document.getElementById('payment-container');
+        signinForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            paymentContainer.style.display = 'block';
+            signinForm.style.display = 'none';
+        });
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Payment submitted! Thank you.');
+        });
+    </script>
+</body>
+</html>

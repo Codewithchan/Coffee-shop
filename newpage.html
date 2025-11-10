@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="Coffeelogo.jpg" />
+  <title>Different Types Of Coffee - Perfect Cafe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #f3f3f3;
+      padding-top: 20px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .one {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 60px;
+      background-color: white;
+      border-radius: 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      
+    }
+
+    .one-one {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .one-two {
+      height: 50px;
+      width: 50px;
+    }
+
+    .one-three {
+      font-size: 24px;
+      font-weight: bold;
+      color: #4b3832;
+    }
+
+    .one-five {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      font-weight: bold;
+    }
+
+    .one-five li {
+      position: relative;
+    }
+
+    .one-five li a {
+      text-decoration: none;
+      color: #4b3832;
+      padding: 8px 12px;
+      display: inline-block;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .one-five li a:hover {
+      color: rgb(226, 115, 115);
+      border-radius: 10px;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+      z-index: 1001;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 12px 16px;
+      color: #4b3832;
+      text-decoration: none;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+      color: rgb(226, 115, 115);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    h1.page-title {
+      font-size: 40px;
+      background-color: brown;
+      color: rgb(39, 17, 17);
+      padding: 15px 0;
+      margin-bottom: 30px;
+      text-align: center;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .Chicory {
+      background-color: white;
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .Chicory-one {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 20px auto;
+      border-radius: 12px;
+    }
+
+    .text h2 {
+      color: #4b3832;
+      margin-bottom: 12px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .text p {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #555;
+      text-align: justify;
+    }
+    .Horizontal-line {
+      border: none;
+      height: 1px;
+      background-color: #333;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 2px;
+    }
+    footer {
+      text-align: center;
+      margin: 40px 0 20px 0;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="one">
+    <div class="one-one">
+      <img src="Coffeelogo.jpg" alt="Logo" class="one-two" />
+      <span class="one-three">PERFECT CAFE</span>
+    </div>
+    <nav>
+      <ul class="one-five">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Branches</a></li>
+        <li><a href="login.html">Buy With Us</a></li>
+        <li><button style="height: 50px; width: 150px; background-color: rgb(187, 86, 86); font-size: 30px; border-radius: 50px;"><a href="login.html">Sign in</a></button></li>
+      </ul>
+    </nav>
+  </header>
+  <h1 class="page-title">Different Types Of Coffee</h1>
+  <div class="Chicory">
+    <img src="Coffeechicory.webp" alt="Coffee Cup" class="Chicory-one" />
+    <div class="text">
+      <h2>Chicory</h2>
+      <p>
+        If you visit New Orleans, try this NOLA staple: chicory coffee. Chicory is a medicinal, blue-flowered member of the dandelion family. It first gained notoriety in Napoleon-era France, when the ruler's trade blockades led to sweeping coffee shortages throughout the country (via Community Coffee). The plant itself is noncaffeinated but bears a resemblance to the taste of coffee when roasted. Chicory has since been used as a complete coffee substitute for those that can't consume caffeine.
+      </p>
+      <p>
+        Still, in southern Louisiana, where France's influence was strong, chicory was added to coffee to make the precious commodity stretch the way it did during its French embargo. Naval blockades again cut off coffee trades in the Civil War, so the NOLA practice spread to other regions.
+      </p>
+    </div>
+  </div>
+
+  <hr class="Horizontal-line" />
+
+  <div class="Chicory">
+    <img src="mexican-coffee.webp" alt="Coffee Cup" class="Chicory-one" />
+    <div class="text">
+      <h2>Mexican coffee</h2>
+      <p>
+        If you'd like an Irish coffee with a bit more kick, head to North America, where Mexico presents its boozy rendition on a hot pick-me-up. There are several coffee cocktails hailing from Mexico, and this recipe is not to be confused with carajillo, an after-dinner cocktail made with hot black coffee or espresso, and Licor 43, a sweet Spanish liqueur.
+      </p>
+      <p>
+        To make this smooth and creamy drink, you'll need one ounce of coffee liqueur, such as Kahlúa, one-half ounce of tequila, and five ounces of hot coffee. Combine the coffee and alcohol, pour into your favorite mug, and top with whipped cream and a dusting of cinnamon, says All Recipes. The tequila is nice and warming, the Kahlúa provides a strong coffee flavor, and you can try using flavored beans to change up the taste of this cocktail. If you want a stronger spice flavor, try adding powdered cinnamon (and any other spices of choice) to your coffee grounds before brewing. This will taste like Christmas in a cup.
+      </p>
+    </div>
+  </div>
+
+  <hr class="Horizontal-line" />
+
+  <div class="Chicory">
+    <img src="vienna-coffee.webp" alt="Coffee Cup" class="Chicory-one" />
+    <div class="text">
+      <h2>Vienna Coffee</h2>
+      <p>
+        Shots of espresso, a whole heap of whipped cream, and a sprinkling of chocolate — that's all it takes to make a decadent Vienna coffee. The capital city of Austria has been mastering coffee and cafes for centuries, and we have it to thank for this drink. Traditionally served in a tall handled glass, a Vienna coffee is prepared by pouring your desired amount of espresso into the glass and adding around an ounce of hot water. Then, fill the remaining space with whipped cream — we won't judge for using canned, but fresh is best.
+      </p>
+      <p>
+        The topping of a Vienna coffee is typically chocolate shavings, but you can use curls, sprinkles, cocoa powder, or chocolate syrup instead if preferred. In some Vienna coffee variations, orange zest or almond slivers replace the chocolate — we recommend trying all three, separately or together. Americanized recipes also commonly call for chocolate in the espresso to make a drink similar to mochas (via Taste of Home), but this isn't traditional.
+      </p>
+    </div>
+  </div>
+
+  <hr class="Horizontal-line" />
+
+  <div class="Chicory">
+    <img src="ristretto-1659544996.webp" alt="Coffee Cup" class="Chicory-one" />
+    <div class="text">
+      <h2>Ristretto</h2>
+      <p>
+        In contrast to a lungo, an espresso ristretto is a shot that's been cut short. This coffee's flavor is subtly different from standard shots. Whereas over-extraction of coffee leads to a bitter and smoky brew, the ristretto — the Italian word for restricted — will be sweeter and brighter. This is because the compounds responsible for coffee's flavors have less time and water to dissolve with a shortened shot, so they'll be present in higher qualities than in a lungo. The more these compounds dissolve, the more pungent and sour the coffee.
+      </p>
+      <p>
+        Ristretto is often used as a voluminous espresso replacement in craft beverages, such as flat whites or americanos, to add a more robust coffee flavor. These shots are made with just 15-20 milliliters of water, so if asking a barista to substitute your espresso with ristretto, keep in mind that your drinks will either be less full or you'll need double the shots pulled.
+      </p>
+    </div>
+  </div>
+
+  <hr class="Horizontal-line" />
+
+  <div class="Chicory">
+    <img src="irish-coffee-1659544996.webp" alt="Coffee Cup" class="Chicory-one" />
+    <div class="text">
+      <h2>Irish coffee</h2>
+      <p>
+        The nights are cold and long in winter, and there's no better way to cap them off than with an Irish coffee. This warming, boozy drink was first concocted in 1943 by Joe Sheridan, an airport chef who brewed up the cocktail one stormy winter night for misplaced travelers whose flight had been redirected to his small Limerick, Ireland airport (via San Francisco Travel).
+      </p>
+      <p>
+        Nearly eight decades ago — and after a boom in popularity — the Irish coffee is now a permanent member of the cozy cocktail classics. You don't need to be a stray traveler from a wayward flight to enjoy it now; you can make the perfect Irish coffee at home. The beverage has taken on somewhat of a shoddy reputation as a mediocre drink option for its Americanized preparation with canned whipped cream, oversized coffee mugs, and subpar coffee.
+      </p>
+    </div>
+  </div>
+
+  <hr class="Horizontal-line" />
+  <footer>
+    <h5>Copyright © 2025 PERFECT CAFE. All rights reserved.</h5>
+  </footer>
+</body>
+</html>

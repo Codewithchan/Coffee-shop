@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Success Message</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f0f9f4;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .success-box {
+      background-color: #ffffff;
+      border-left: 6px solid #2ecc71;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .success-box h1 {
+      color: #2ecc71;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      color: #333;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .checkmark {
+      font-size: 40px;
+      color: #2ecc71;
+      margin-bottom: 10px;
+    }
+
+    .home-button {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .home-button a {
+      text-decoration: none;
+    }
+
+    .home-button button {
+      height: 50px;
+      width: 150px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      background-color: #3c271c;
+      color: whitesmoke;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .home-button button:hover {
+      background-color: #5a392a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="success-box">
+    <div class="checkmark">✅</div>
+    <h1>Success!</h1>
+    <p>SUBSCRIBED SUCCESSFULLY.</p>
+  </div>
+
+  <div class="home-button">
+    <a href="index.html">
+      <button>Home</button>
+    </a>
+  </div>
+
+</body>
+</html>
+

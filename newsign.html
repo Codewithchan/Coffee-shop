@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perfect Cafe - Sign In</title>
+    <style>
+        /* Reset and base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f3f3;
+            padding-top: 20px; /* Space for sticky header */
+        }
+
+        /* Sticky Header */
+        .one {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 60px;
+            background-color: #4B3832;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .one-one {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .one-two {
+            height: 50px;
+            width: 50px;
+        }
+
+        .one-three {
+            color: whitesmoke;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .one-four .one-five {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            color: whitesmoke;
+        }
+
+        .one-five li {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .one-five li:hover {
+            color: rgb(226, 115, 115);
+            border-radius: 10px;
+        }
+
+        .one-five li a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Sign In Button in header */
+        .sign-in-btn {
+            height: 40px;
+            width: 100px;
+            font-size: 20px;
+            background-color: rgb(75, 38, 38);
+            border-radius: 50px;
+            color: whitesmoke;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sign-in-btn:hover {
+            background-color: rgb(55, 28, 28);
+        }
+
+        /* Login Container */
+        .login-container {
+            width: 350px;
+            background-color: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            text-align: center;
+            margin-top:60px ;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .login-container h1 {
+            margin-bottom: 25px;
+            color: #4B3832;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #6F4E37;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #5a3d2b;
+        }
+
+        .signup-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .signup-text a {
+            color: #6F4E37;
+            text-decoration: none;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .one {
+                flex-direction: column;
+                padding: 10px 20px;
+                gap: 10px;
+            }
+            .one-four .one-five {
+                gap: 15px;
+                font-size: 16px;
+            }
+            .login-container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="one">
+        <div class="one-one">
+            <img src="Coffeelogo.jpg" alt="Cafe Logo" class="one-two" />
+            <h2 class="one-three">PERFECT CAFE</h2>
+        </div>
+        <div class="one-four">
+            <ul class="one-five">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#About">About Us</a></li>
+                <li><a href="Coffeepages.html">Pages</a></li>
+                <li><a href="Coffeebranch.html">Branches</a></li>
+                <li>Buy With Us</li>
+            </ul>
+        </div>
+        <div>
+            <a href="Coffeesign.html" class="sign-in-btn">Sign in</a>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-container">
+        <img src="Coffeelogo.jpg" alt="Cafe Logo" class="logo" />
+        <h1>PERFECT CAFE</h1>
+
+        <form action="#" method="post">
+            <input type="text" name="username" placeholder="Username" required /><br />
+            <input type="password" name="password" placeholder="Password" required /><br />
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p class="signup-text">
+            Don't have an account? <a href="Coffeesignup.html">Sign Up</a>
+        </p>
+    </div>
+
+</body>
+</html>

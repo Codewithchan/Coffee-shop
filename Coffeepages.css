@@ -1,0 +1,165 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fffdf9;
+  color: black;
+  scroll-behavior: smooth;
+}
+
+/* ✅ HEADER - same as main Coffee.css */
+.one {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #6f4e37;
+  padding: 10px 50px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.one-one {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.one-two {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.one-three {
+  color: whitesmoke;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.one-four ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.one-five a {
+  text-decoration: none;
+  color: whitesmoke;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* ✅ PAGE TITLE */
+.page-title {
+  background-color: #8d776c;
+  color: #f8ede3;
+  text-align: center;
+  padding: 30px 0;
+}
+
+.page-title h1 {
+  font-size: 36px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ✅ COFFEE SECTION */
+.coffee-container {
+  width: 85%;
+  margin: 50px auto;
+}
+
+.coffee-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.coffee-img {
+  width: 400px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.coffee-text {
+  flex: 1;
+  min-width: 250px;
+}
+
+.coffee-text h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #4b2b16;
+}
+
+.coffee-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* ✅ BUTTON */
+.back-home {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  background-color: #3c271c;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.home-btn:hover {
+  background-color: brown;
+}
+
+/* ✅ FOOTER */
+footer {
+  background-color: #f8ede3;
+  text-align: center;
+  padding: 20px;
+}
+
+.Horizontal-line {
+  border: none;
+  border-top: 2px solid #3c271c;
+  width: 80%;
+  margin: 20px auto;
+}
+
+footer p {
+  font-size: 16px;
+  color: #3c271c;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 768px) {
+  .coffee-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .coffee-img {
+    width: 90%;
+  }
+
+  .one-four ul {
+    gap: 15px;
+    font-size: 14px;
+  }
+}

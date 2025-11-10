@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="Coffeelogo.PNG">
+  <title>PERFECT CAFE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+  /* ✅ Global Reset */
+  * {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  /* ✅ Body + Layout */
+  body {
+    background: #f9f3f0;
+    color: #333;
+    padding-top: 80px; /* space for sticky header */
+    line-height: 1.6;
+  }
+
+  /* ✅ Sticky Header */
+  header {
+    background: #6f4e37;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  header .logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  header h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    color: white;
+    margin-left: 18px !important;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: #ffcc99;
+    text-decoration: underline;
+  }
+
+  #userNameDisplay {
+    font-weight: bold;
+    color: #ffe6cc;
+    margin-left: 20px !important;
+  }
+
+  #logoutBtn {
+    background: #b52b2b;
+    color: white;
+    border: none;
+    padding: 7px 14px !important;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px !important;
+    cursor: pointer;
+    display: none;
+  }
+
+  #logoutBtn:hover {
+    background: #8b1f1f;
+  }
+
+  /* ✅ Hero Section */
+  .hero {
+    background: url('./im1.jpg') center/cover no-repeat;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 1px 1px 5px #000;
+    text-align: center;
+    padding: 40px 20px !important;
+  }
+
+  .hero h2 {
+    font-size: 32px;
+    margin-bottom: 12px !important;
+  }
+
+  .hero h3 {
+    margin-bottom: 20px !important;
+    font-weight: normal;
+  }
+
+  .hero button {
+    background: #6f4e37;
+    color: white;
+    border: none;
+    padding: 10px 20px !important;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 8px !important;
+    cursor: pointer;
+  }
+
+  .hero button:hover {
+    background: #50372a;
+  }
+
+  /* ✅ Menu Section */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 10px !important;
+  }
+
+  .menu-item {
+    background: white;
+    border-radius: 10px;
+    padding: 15px !important;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .menu-item:hover {
+    transform: scale(1.02);
+  }
+
+  .menu-item img {
+    width: 100%;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 10px !important;
+  }
+
+  .menu-item h3 {
+    font-size: 18px;
+    margin-bottom: 5px !important;
+  }
+
+  .menu-item p {
+    font-weight: bold;
+    color: #6f4e37;
+    margin-bottom: 10px !important;
+  }
+
+  .menu-item button {
+    padding: 8px 12px !important;
+    border: none;
+    background: #6f4e37;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .menu-item button:hover {
+    background: #50372a;
+  }
+
+  /* ✅ Popups */
+  .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    width: 350px;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .popup h2 {
+    margin-bottom: 20px !important;
+    text-align: center;
+  }
+
+  .popup input,
+  .popup select {
+    width: 100%;
+    padding: 10px !important;
+    margin: 8px 0 !important;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  .popup button {
+    padding: 10px !important;
+    margin-top: 10px !important;
+    border: none;
+    background: #6f4e37;
+    color: white;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .popup button:hover {
+    background: #50372a;
+  }
+
+  .close-btn {
+    background: red;
+    float: right;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px !important;
+  }
+
+  /* ✅ Footer */
+  footer {
+    background: #6f4e37;
+    color: white;
+    padding: 25px 10px !important;
+    text-align: center;
+    margin-top: 40px !important;
+  }
+
+  footer a {
+    margin: 0 12px !important;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  footer a:hover {
+    color: #ffcc99;
+  }
+
+  .Header {
+    height: 50px;
+    width: 100px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #3c271c;
+    margin: 25px auto !important;
+    display: block;
+  }
+
+  .payment-option {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px !important;
+  }
+
+  .payment-option button {
+    width: 48%;
+  }
+</style>
+
+
+</head>
+<body>
+
+  <!-- ✅ Sticky Header -->
+  <header>
+    <div class="logo">
+      <img src="Coffeelogo.PNG" alt="Cafe Logo">
+      <h1>PERFECT CAFE</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html">About us</a>
+      <a href="Coffeepages.html">Pages</a>
+      <a href="Coffeebranch.html">Branches</a>
+      <a href="cafeteria.html">Buy With Us</a>
+      <a href="#" onclick="openPopup('signInPopup')">Sign In</a>
+      <a href="#" onclick="openPopup('signUpPopup')">Sign Up</a>
+      <span id="userNameDisplay"></span>
+      <button id="logoutBtn" onclick="logout()">Log Out</button>
+    </nav>
+  </header>
+
+  <!-- ✅ Hero -->
+  <section class="hero">
+    <div>
+      <h2><b>Grab your favorite seat, and let the aroma of coffee welcome you.</b></h2>
+      <h3><i>Coffee and friends make the perfect blend.</i></h3><br/>
+      <button onclick="openPopup('tablePopup')"><b>Book Table</b></button>
+      <button onclick="openPopup('cartPopup')"><b>View Cart</b></button>
+    </div>
+  </section>
+
+  <!-- ✅ Menu -->
+  <section class="menu" id="menu">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Espresso">
+      <h3>Espresso</h3>
+      <p>₹400</p>
+      <button onclick="addToCart('Espresso',400)">Add to Cart</button>
+    </div>
+    <div class="menu-item">
+      <img src="./cof1.jpg" alt="Latte">
+      <h3>Latte</h3>
+      <p>₹310</p>
+      <button onclick="addToCart('Latte',310)">Add to Cart</button>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Cappuccino">
+      <h3>Cappuccino</h3>
+      <p>₹320</p>
+      <button onclick="addToCart('Cappuccino',320)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- ✅ Cart Popup -->
+  <div class="popup" id="cartPopup">
+    <span class="close-btn" onclick="closePopup('cartPopup')">&times;</span>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <p><strong>Total: ₹<span id="cartTotal">0.00</span></strong></p>
+    <button onclick="proceedToPayment()">Proceed to Payment</button>
+  </div>
+
+  <!-- ✅ Table Booking -->
+  <div class="popup" id="tablePopup">
+    <span class="close-btn" onclick="closePopup('tablePopup')">&times;</span>
+    <h2>Book a Table</h2>
+    <select id="tableNumber">
+      <option value="">Select Table Number</option>
+      <option value="1">Table 1</option>
+      <option value="2">Table 2</option>
+      <option value="3">Table 3</option>
+      <option value="4">Table 4</option>
+      <option value="5">Table 5</option>
+    </select>
+    <button onclick="bookTable()">Book Table</button>
+  </div>
+
+  <!-- ✅ Payment -->
+  <div class="popup" id="paymentPopup">
+    <span class="close-btn" onclick="closePopup('paymentPopup')">&times;</span>
+    <h2>Payment</h2>
+    <div class="payment-option">
+      <button onclick="showPayment('card')">Card</button>
+      <button onclick="showPayment('upi')">UPI</button>
+    </div>
+
+    <div id="cardForm" style="display:none; margin-top:10px;">
+      <input type="text" id="cardName" placeholder="Name on Card">
+      <input type="text" id="cardNumber" placeholder="Card Number">
+      <input type="text" id="cardExpiry" placeholder="MM/YY">
+      <input type="text" id="cardCVC" placeholder="CVC">
+    </div>
+
+    <div id="upiForm" style="display:none; margin-top:10px;">
+      <input type="text" id="upiId" placeholder="UPI ID (example@bank)">
+    </div>
+
+    <button onclick="submitPayment()">Pay Now</button>
+  </div>
+
+  <!-- ✅ Sign Up -->
+  <div class="popup" id="signUpPopup">
+    <span class="close-btn" onclick="closePopup('signUpPopup')">&times;</span>
+    <h2>Sign Up</h2>
+    <input type="text" id="newUserName" placeholder="Enter your name">
+    <input type="password" id="newUserPassword" placeholder="Create password">
+    <button onclick="signUp()">Register</button>
+  </div>
+
+  <!-- ✅ Sign In -->
+  <div class="popup" id="signInPopup">
+    <span class="close-btn" onclick="closePopup('signInPopup')">&times;</span>
+    <h2>Sign In</h2>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <input type="password" id="userPassword" placeholder="Enter password">
+    <button onclick="signIn()">Sign In</button>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <center><h5>© 2025 PERFECT CAFE. All rights reserved.</h5></center>
+    <div>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+    let paymentMethod = '';
+    let signedInUser = '';
+
+    function addToCart(item, price){
+      const existing = cart.find(i=>i.name===item);
+      if(existing) existing.qty++;
+      else cart.push({name:item, price:price, qty:1});
+      alert(item + " added to cart!");
+    }
+
+    function openPopup(id){ 
+      document.getElementById(id).style.display='block'; 
+      updateCart(); 
+      if(id==='paymentPopup') hideForms();
+    }
+    function closePopup(id){ document.getElementById(id).style.display='none'; }
+
+    function updateCart(){
+      const cartDiv=document.getElementById('cartItems');
+      cartDiv.innerHTML='';
+      let total=0;
+      cart.forEach((i,index)=>{
+        const div=document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`<span>${i.name} x${i.qty}</span> 
+        <span>₹${(i.price*i.qty).toFixed(2)}</span> 
+        <button onclick="removeFromCart(${index})">Remove</button>`;
+        cartDiv.appendChild(div);
+        total+=i.price*i.qty;
+      });
+      document.getElementById('cartTotal').innerText=total.toFixed(2);
+    }
+
+    function removeFromCart(index){ cart.splice(index,1); updateCart(); }
+
+    function bookTable(){
+      const table=document.getElementById('tableNumber').value;
+      if(table) alert('✅ Table '+table+' booked successfully!');
+      else alert('⚠️ Please select a table.');
+    }
+
+    function showPayment(method){
+      paymentMethod = method;
+      document.getElementById('cardForm').style.display = (method === 'card') ? 'block' : 'none';
+      document.getElementById('upiForm').style.display = (method === 'upi') ? 'block' : 'none';
+    }
+
+    function hideForms(){
+      document.getElementById('cardForm').style.display='none';
+      document.getElementById('upiForm').style.display='none';
+    }
+
+    // --- Sign Up ---
+    function signUp(){
+      const name = document.getElementById('newUserName').value.trim();
+      const pass = document.getElementById('newUserPassword').value.trim();
+      if(!name || !pass){
+        alert("⚠️ Please enter both name and password.");
+        return;
+      }
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const exists = users.find(u => u.name === name);
+      if(exists){
+        alert("⚠️ Username already exists. Please choose another.");
+        return;
+      }
+      users.push({name, pass});
+      localStorage.setItem('users', JSON.stringify(users));
+      alert("✅ Registration successful! You can now sign in.");
+      closePopup('signUpPopup');
+      openPopup('signInPopup');
+    }
+
+    // --- Sign In ---
+    function signIn(){
+      const name = document.getElementById('userName').value.trim();
+      const pass = document.getElementById('userPassword').value.trim();
+      if(!name || !pass){
+        alert("⚠️ Please enter both name and password.");
+        return;
+      }
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users.find(u => u.name === name && u.pass === pass);
+      if(user){
+        signedInUser = name;
+        document.getElementById('userNameDisplay').innerText = "Welcome, " + name + "!";
+        document.getElementById('logoutBtn').style.display = "inline-block";
+        closePopup('signInPopup');
+        alert("✅ Signed in successfully as " + name);
+      } else {
+        alert("❌ Invalid username or password. Please sign up to continue.");
+        closePopup('signInPopup');
+        document.getElementById('newUserName').value = name;
+        openPopup('signUpPopup');
+      }
+    }
+
+    // --- Log Out ---
+    function logout(){
+      signedInUser = '';
+      document.getElementById('userNameDisplay').innerText = '';
+      document.getElementById('logoutBtn').style.display = "none";
+      alert("👋 Logged out successfully!");
+    }
+
+    // --- Payment Access Control ---
+    function proceedToPayment(){
+      if(!signedInUser){
+        alert("⚠️ Please sign in before proceeding to payment.");
+        openPopup('signInPopup');
+        return;
+      }
+      openPopup('paymentPopup');
+      closePopup('cartPopup');
+    }
+
+    // --- Payment ---
+    function submitPayment(){
+      const total = document.getElementById('cartTotal').innerText;
+      if(paymentMethod==='card'){
+        const name=document.getElementById('cardName').value;
+        const number=document.getElementById('cardNumber').value;
+        const expiry=document.getElementById('cardExpiry').value;
+        const cvc=document.getElementById('cardCVC').value;
+        if(name && number && expiry && cvc){
+          alert(`💳 Payment of ₹${total} Successful!\n\nCustomer: ${signedInUser}\nCard Holder: ${name}\nThank you for your order!`);
+          cart=[]; closePopup('paymentPopup');
+        } else alert('⚠️ Please fill all card details.');
+      } 
+      else if(paymentMethod==='upi'){
+        const upi=document.getElementById('upiId').value;
+        if(upi){
+          alert(`✅ Payment of ₹${total} via UPI Successful!\n\nCustomer: ${signedInUser}\nUPI ID: ${upi}\nThank you for your order!`);
+          cart=[]; closePopup('paymentPopup');
+        } else alert('⚠️ Please enter UPI ID.');
+      } 
+      else alert('⚠️ Please select a payment method.');
+    }
+  </script>
+</body>
+</html>

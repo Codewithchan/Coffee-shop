@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="Coffeelogo.jpg" />
+  <link rel="stylesheet" href="new.css" />
+  <title>PERFECT COFFEE SHOP</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <header class="one">
+    <div class="one-one">
+      <a href="#Home">
+        <img src="Coffeelogo.jpg" class="one-two" alt="Coffee Logo" />
+      </a>
+      <h2 class="one-three">PERFECT CAFE</h2>
+    </div>
+    <nav class="one-four">
+      <ul class="one-five">
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="Coffeepages.html">Pages</a></li>
+        <li><a href="Coffeebranch.html">Branches</a></li>
+        <li><a href="#">Buy With Us</a></li>
+      </ul>
+    </nav>
+    <div>
+      <a href="Coffeesign.html">
+        <button class="sign-in-btn">Sign In</button>
+      </a>
+    </div>
+  </header>
+  <section id="Home" class="two">
+    <div class="two-one">
+      <h4>------Welcome to PERFECT CAFE</h4>
+    </div>
+    <div class="two-two">
+      <h1>The Great Coffee for Some Joy</h1>
+    </div>
+    <div class="two-three">
+      <h4>!WE DON'T HAVE INSPIRATIONAL QUOTES HERE.....</h4>
+    </div>
+    <div class="two-four">
+      <h4>!WE ONLY HAVE GOOD COFFEE AND GOOD VIBES..</h4>
+    </div>
+    <div>
+      <img src="co3.jpg" alt="Delicious Coffee" loading="lazy" />
+    </div>
+  </section>
+  <section class="oneslide">
+    <div class="slider" id="slider">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img src="Slider1.webp" alt="Slide 1" class="Slider-one" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img src="slider2.webp" alt="Slide 2" class="Slider-one" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img src="slider3.webp" alt="Slide 3" class="Slider-one" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img src="slider4.webp" alt="Slide 4" class="Slider-one" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img src="slider5.webp" alt="Slide 5" class="Slider-one" loading="lazy" />
+        </div>
+      </div>
+      <div class="dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+        <span class="dot" onclick="goToSlide(4)"></span>
+      </div>
+    </div>
+  </section>
+  <script>
+    const slides = document.getElementById("slides");
+    const dots = document.querySelectorAll(".dot");
+    const totalSlides = document.querySelectorAll(".slide").length;
+    let currentIndex = 0;
+    let interval = setInterval(nextSlide, 4000);
+
+    function showSlide(index) {
+      if (index >= totalSlides) index = 0;
+      if (index < 0) index = totalSlides - 1;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot) => dot.classList.remove("active"));
+      dots[index].classList.add("active");
+      currentIndex = index;
+    }
+
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+      resetInterval();
+    }
+
+    function resetInterval() {
+      clearInterval(interval);
+      interval = setInterval(nextSlide, 4000);
+    }
+
+    const slider = document.getElementById("slider");
+    slider.addEventListener("mouseenter", () => clearInterval(interval));
+    slider.addEventListener("mouseleave", () => (interval = setInterval(nextSlide, 4000)));
+  </script>
+  <footer>
+    <section id="about-us">
+      <div class="three">
+        <div class="three-ten">
+          <center><h1 class="about-heading">About Us</h1></center>
+        </div>
+        <div class="three-one">
+          <div class="three-two">
+            <h4 class="newsletter-title">Up To Get Latest Update</h4>
+            <h5 class="newsletter-subtitle">Sign up for our monthly newsletter</h5>
+          </div>
+          <div class="three-three">
+            <form action="#" method="POST">
+              <input type="email" name="Email" id="Email" placeholder="Enter Your Email" required class="newsletter-input" />
+              <button type="submit" class="three-four">SUBSCRIBE</button>
+            </form>
+          </div>
+        </div>
+        <center><hr class="Horizontal-line" /></center>
+        <div class="footer">
+          <div class="three-five">
+            <img src="Coffeelogo.jpg" alt="Cafe Logo" class="footer-logo" loading="lazy" />
+            <h2 class="three-six">PERFECT CAFE</h2>
+            <p>Get started quickly and easily by importing a demo of your choice with a single click.</p>
+            <br />
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+          <div class="three-seven">
+            <h2>Working Hours</h2>
+            <ul>
+              <li>Sunday - Thursday: 8.00 am - 5.00 pm</li>
+              <li>Only Friday: 9.00 am - 2.00 pm</li>
+              <li>Saturday: Closed</li>
+            </ul>
+          </div>
+          <div class="three-eight">
+            <h2>Contact Us</h2>
+            <p><i class="fa-solid fa-phone"></i> +91 8148390812</p>
+            <p><i class="fa-solid fa-envelope"></i> jeyasurya1122@gmail.com</p>
+            <p><i class="fa-solid fa-location-dot"></i> Madurai</p>
+          </div>
+          <div class="three-nine">
+            <h2>Popular Service</h2>
+            <img src="foter-mnu1.jpg" alt="Service 1" loading="lazy" />
+            <img src="foter-mnu2.jpg" alt="Service 2" loading="lazy" />
+            <img src="foter-mnu3.jpg" alt="Service 3" loading="lazy" />
+            <br />
+                        <img src="foter-mnu4.jpg" alt="Service 4" loading="lazy" />
+            <img src="foter-mnu5.jpg" alt="Service 5" loading="lazy" />
+            <img src="foter-mnu6.jpg" alt="Service 6" loading="lazy" />
+          </div>
+        </div>
+        <center><hr class="Horizontal-line" /></center>
+        <center>
+          <h5>Copyright © 2025 PERFECT CAFE. All rights reserved.</h5>
+        </center>
+      </div>
+    </section>
+  </footer>
+</body>
+</html>
+
